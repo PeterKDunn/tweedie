@@ -211,18 +211,22 @@ ptweedie_tail_integrate <- function(q, mu, phi, power, lower.tail = TRUE, IGexac
   # be slow; if the cap is reached, report failure (the caller then keeps the
   # inversion value and warns).
   #
-  # Budget: at most 2000 density evaluations and 3 seconds; and stop at the
-  # first density value the inversion flags (the result would be rejected).
+  # Budget: at most 2000 density evaluations (a few seconds at most); and stop
+  # at the first density value the inversion flags (the result would be
+  # rejected).
+  # (There was also a limit of 3 seconds of elapsed time, removed in 2026-12:
+  # it made the result depend on the speed of the computer. On a slow machine,
+  # or under valgrind as in CRAN's checks, the integration stopped early and
+  # the less accurate inversion value was returned instead: relative errors
+  # of 1e-8 rather than 1e-10. The limit on the number of evaluations already
+  # bounds the time.)
   max_evals   <- 2000L
-  max_secs    <- 3
-  t_start     <- proc.time()[["elapsed"]]
   n_evals     <- 0L
   bad_density <- FALSE
   
   g <- function(t) {
     n_evals <<- n_evals + length(t)
-    if ( (n_evals > max_evals) ||
-         (proc.time()[["elapsed"]] - t_start > max_secs) ) stop("budget exceeded")
+    if (n_evals > max_evals) stop("budget exceeded")
     d <- dens(t)
     if (any(d$exitstatus != 0L)) {
       bad_density <<- TRUE

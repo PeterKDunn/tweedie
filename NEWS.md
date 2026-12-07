@@ -6,6 +6,12 @@ tweedie 3.3.0 (Release date: )
 ## Changed and fixed
 * Fixed some minor typos in the vignette.
 * Corrections to README.
+* ptweedie() for p > 2 no longer depends on the speed of the computer. When
+  integrating the density, it stopped after 3 seconds; on a slow machine (or
+  under valgrind, as in CRAN's checks) it then gave the less accurate inversion
+  value instead (relative errors of about 1e-8 rather than 1e-10), which made
+  four tests fail. The time limit is removed; the limit of 2000 density
+  evaluations remains.
 * The regimes changed where p was larger than 2 but a *very* small amount (e.g., 
   for p = 2.00000001), for improved rel. accuracy there.
 * tweedie_profile() has a new argument `glm.method`, to choose the function that
