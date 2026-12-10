@@ -1,9 +1,9 @@
-tweedie 3.3.0 (Release date: )
+tweedie 3.3.1 (Release date: 2026-12-07)
 ==============
 
 ## Summary
 
-## Changed and fixed
+## Changed and fix
 * Fixed some minor typos in the vignette.
 * Corrections to README.
 * ptweedie() for p > 2 no longer depends on the speed of the computer. When
