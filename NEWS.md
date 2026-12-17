@@ -1,3 +1,11 @@
+tweedie 3.3.2 (Release date: 2026-12-17)
+==============
+
+## Summary
+* Fixes to (and tests for) the case of infinite dispersion (discovered
+  when assessing the new qresidual package).
+
+
 tweedie 3.3.1 (Release date: 2026-12-07)
 ==============
 
